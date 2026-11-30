@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EkoHitung - Kalkulator Jejak Karbon</title>
+<style>
+body{font-family:Arial,sans-serif;background:#e8f5e9;margin:0;padding:20px}
+.box{max-width:500px;background:white;margin:auto;padding:25px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+h1{text-align:center;color:#2e7d32} p{text-align:center;color:#555}
+label{display:block;margin-top:15px;font-weight:bold}
+input{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:12px;margin-top:20px;background:#2e7d32;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+#hasil{margin-top:20px;background:#f1f8e9;padding:15px;border-radius:10px;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🌱 EkoHitung</h1>
+<p>Kalkulator Jejak Karbon & Pengeluaran Harian</p>
+
+<label>Listrik per bulan (kWh)</label>
+<input type="number" id="listrik" value="100">
+
+<label>Naik motor per hari (km)</label>
+<input type="number" id="motor" value="10">
+
+<label>Sampah plastik per minggu (bungkus)</label>
+<input type="number" id="sampah" value="7">
+
+<button onclick="hitung()">Hitung Jejak Karbon Saya</button>
+
+<div id="hasil"></div>
+</div>
+
+<script>
+function hitung(){
+let l = document.getElementById('listrik').value*0.85;
+let m = document.getElementById('motor').value*30*0.06;
+let s = document.getElementById('sampah').value*4*0.05;
+let total = l+m+s;
+document.getElementById('hasil').style.display='block';
+document.getElementById('hasil').innerHTML =
+"<b>Hasil Perkiraan per Bulan:</b><br>"+
+"Listrik: "+l.toFixed(1)+" kg CO2<br>"+
+"Motor: "+m.toFixed(1)+" kg CO2<br>"+
+"Sampah: "+s.toFixed(1)+" kg CO2<br><br>"+
+"<b>Total: "+total.toFixed(1)+" kg CO2 / bulan</b><br><br>"+
+(total>150 ? "Yuk kurangi, mulai dari matikan lampu yang tidak dipakai 💡" : "Keren! Jejak karbon kamu sudah rendah 🌿");
+}
+</script>
+</body>
+</html>
