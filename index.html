@@ -2,51 +2,85 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EkoHitung - Kalkulator Jejak Karbon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EkoHitung - Kalkulator Cetak</title>
 <style>
-body{font-family:Arial,sans-serif;background:#e8f5e9;margin:0;padding:20px}
-.box{max-width:500px;background:white;margin:auto;padding:25px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
-h1{text-align:center;color:#2e7d32} p{text-align:center;color:#555}
-label{display:block;margin-top:15px;font-weight:bold}
-input{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:12px;margin-top:20px;background:#2e7d32;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
-#hasil{margin-top:20px;background:#f1f8e9;padding:15px;border-radius:10px;display:none}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f0fdf4;color:#1a2e22}
+header{background:#15803d;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.9}
+.wrap{max-width:900px;margin:16px auto;padding:0 14px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:14px}
+h2{margin:0 0 10px;color:#15803d}label{display:block;margin:12px 0 4px;font-weight:700;font-size:14px}
+input,select{width:100%;padding:12px;border:2px solid #bbf7d0;border-radius:10px;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;background:#15803d;color:#fff;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+.result{background:#dcfce7;border:2px dashed #15803d;border-radius:14px;padding:14px;margin-top:14px}
+.result b{font-size:22px}.muted{font-size:13px;color:#555}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{padding:10px 14px;border-radius:999px;border:2px solid #15803d;background:#fff;cursor:pointer;font-weight:700}.tab.on{background:#15803d;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🌱 EkoHitung</h1>
-<p>Kalkulator Jejak Karbon & Pengeluaran Harian</p>
-
-<label>Listrik per bulan (kWh)</label>
-<input type="number" id="listrik" value="100">
-
-<label>Naik motor per hari (km)</label>
-<input type="number" id="motor" value="10">
-
-<label>Sampah plastik per minggu (bungkus)</label>
-<input type="number" id="sampah" value="7">
-
-<button onclick="hitung()">Hitung Jejak Karbon Saya</button>
-
-<div id="hasil"></div>
+<header><h1>🌿 EkoHitung</h1><p>Kalkulator Harga Cetak - EkoPrint & Sablon</p></header>
+<div class="wrap">
+<div class="card">
+<div class="tabs">
+<button class="tab on" onclick="setTab('ekoprint',this)">🖨️ EkoPrint</button>
+<button class="tab" onclick="setTab('sablon',this)">👕 Sablon</button>
+<button class="tab" onclick="setTab('lain',this)">📦 Lainnya</button>
 </div>
 
+<div id="ekoprint">
+<label>Jenis Cetak EkoPrint</label>
+<select id="jenis"><option value="4500">A4 Hitam Putih - Rp 4.500</option><option value="7000">A4 Warna - Rp 7.000</option><option value="12000">A3 Warna - Rp 12.000</option><option value="25000">Stiker A3 - Rp 25.000</option></select>
+<label>Jumlah (lembar)</label><input id="jml" type="number" value="10" min="1">
+<label>Biaya Tambahan (laminasi / jilid) - boleh 0</label><input id="tambahan" type="number" value="0">
+</div>
+
+<div id="sablon" style="display:none">
+<label>Jenis Sablon</label>
+<select id="jenisS"><option value="35000">Kaos 1 Warna - Rp 35.000</option><option value="45000">Kaos 2 Warna - Rp 45.000</option><option value="55000">Kaos Full Color - Rp 55.000</option><option value="15000">Totebag - Rp 15.000</option></select>
+<label>Jumlah (pcs)</label><input id="jmlS" type="number" value="12" min="1">
+<label>Biaya Desain / Tambahan</label><input id="tambahanS" type="number" value="0">
+</div>
+
+<div id="lain" style="display:none">
+<label>Nama Jasa</label><input id="namaL" value="Jasa Cetak Lainnya">
+<label>Harga per Pcs (Rp)</label><input id="hargaL" type="number" value="10000">
+<label>Jumlah</label><input id="jmlL" type="number" value="10">
+<label>Biaya Tambahan</label><input id="tambahanL" type="number" value="0">
+</div>
+
+<button class="btn" onclick="hitung()">✨ HITUNG TOTAL</button>
+<div class="result" id="hasil"><div class="muted">Isi jumlah lalu klik Hitung. Total akan muncul di sini.</div></div>
+</div>
+
+<div class="card"><h2>💰 Daftar Harga</h2>
+<table><tr><th>Layanan</th><th>Harga</th></tr>
+<tr><td>EkoPrint A4 Hitam Putih</td><td>Rp 4.500 / lembar</td></tr>
+<tr><td>EkoPrint A4 Warna</td><td>Rp 7.000 / lembar</td></tr>
+<tr><td>EkoPrint A3 Warna</td><td>Rp 12.000 / lembar</td></tr>
+<tr><td>Stiker A3</td><td>Rp 25.000 / lembar</td></tr>
+<tr><td>Sablon Kaos 1 Warna</td><td>Rp 35.000 / pcs</td></tr>
+<tr><td>Sablon Kaos Full Color</td><td>Rp 55.000 / pcs</td></tr>
+</table>
+<p class="muted">Harga bisa nego untuk jumlah banyak. Hubungi via WhatsApp.</p>
+<a href="https://wa.me/6281234567890" style="display:block;text-align:center;background:#25D366;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:800">💬 Pesan via WhatsApp</a>
+</div>
+</div>
 <script>
+let tab='ekoprint';
+function setTab(t,el){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));el.classList.add('on');['ekoprint','sablon','lain'].forEach(id=>document.getElementById(id).style.display=id===t?'block':'none')}
+function rp(n){return 'Rp '+n.toLocaleString('id-ID')}
 function hitung(){
-let l = document.getElementById('listrik').value*0.85;
-let m = document.getElementById('motor').value*30*0.06;
-let s = document.getElementById('sampah').value*4*0.05;
-let total = l+m+s;
-document.getElementById('hasil').style.display='block';
-document.getElementById('hasil').innerHTML =
-"<b>Hasil Perkiraan per Bulan:</b><br>"+
-"Listrik: "+l.toFixed(1)+" kg CO2<br>"+
-"Motor: "+m.toFixed(1)+" kg CO2<br>"+
-"Sampah: "+s.toFixed(1)+" kg CO2<br><br>"+
-"<b>Total: "+total.toFixed(1)+" kg CO2 / bulan</b><br><br>"+
-(total>150 ? "Yuk kurangi, mulai dari matikan lampu yang tidak dipakai 💡" : "Keren! Jejak karbon kamu sudah rendah 🌿");
+let harga=0,jml=0,tam=0,nama='';
+if(tab==='ekoprint'){harga=+document.getElementById('jenis').value;jml=+document.getElementById('jml').value;tam=+document.getElementById('tambahan').value;nama=document.getElementById('jenis').selectedOptions[0].text}
+if(tab==='sablon'){harga=+document.getElementById('jenisS').value;jml=+document.getElementById('jmlS').value;tam=+document.getElementById('tambahanS').value;nama=document.getElementById('jenisS').selectedOptions[0].text}
+if(tab==='lain'){harga=+document.getElementById('hargaL').value;jml=+document.getElementById('jmlL').value;tam=+document.getElementById('tambahanL').value;nama=document.getElementById('namaL').value}
+let sub=harga*jml; let total=sub+tam; let disc=0;
+if(jml>=100){disc=sub*0.1; total=sub-disc+tam}
+document.getElementById('hasil').innerHTML='<div class="muted">'+nama+'</div><b>'+rp(total)+'</b><br><span class="muted">Subtotal: '+rp(sub)+' + Tambahan: '+rp(tam)+(disc?' - Diskon 10%: -'+rp(disc):'')+'<br>Jumlah: '+jml+' pcs | @ '+rp(harga)+'</span><br><br><a href="https://wa.me/6281234567890?text='+encodeURIComponent('Halo, saya mau pesan '+nama+' '+jml+' pcs, total '+rp(total))+ '" style="display:inline-block;background:#25D366;color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:800">Pesan Ini via WA</a>';
 }
 </script>
 </body>
